@@ -7,8 +7,7 @@
   <meta name="theme-color" content="#081a44">
   <meta name="description" content="Portfolio of Ryan Jhay Silvestre: Flutter mobile apps, websites with HTML, CSS, JavaScript and Flask, IoT projects, and Firebase and Supabase backends.">
 
-  <!-- Link preview card (Facebook, Messenger, LinkedIn, WhatsApp, etc.) -->
-  <!-- IMPORTANT: replace YOUR-SITE.vercel.app below with your real Vercel address -->
+  <!-- Link preview: replace YOUR-SITE with your real Vercel address -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ryan Jhay Silvestre">
   <meta property="og:title" content="Ryan Jhay Silvestre | Software Developer">
@@ -20,20 +19,23 @@
   <meta name="twitter:title" content="Ryan Jhay Silvestre | Software Developer">
   <meta name="twitter:description" content="Computer Engineering student building Flutter mobile apps, websites and IoT projects.">
   <meta name="twitter:image" content="https://YOUR-SITE.vercel.app/ryan.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
+  <style>
+    .landing{background:#01030a}
+    .landing::before,.landing::after{display:none}
+    body.site-in .hero{animation:none}
+  </style>
 </head>
 <body>
 
-  <!-- LANDING: landing.js builds the new design inside this -->
+  <!-- Landing page: built by landing.js -->
   <div class="landing" id="landing">
-    <div class="landing__inner">
-      <h1 class="landing__name">Ryan Jhay<br>Silvestre</h1>
-      <button class="enter" id="enter" type="button" aria-label="Enter portfolio"><span>Enter</span></button>
-    </div>
+    <button id="enter" type="button" hidden></button>
   </div>
   <noscript><style>.landing{display:none}</style></noscript>
 
@@ -62,7 +64,6 @@
         <a class="btn" href="#projects">See my projects</a>
       </div>
     </div>
-    <!-- lanyard.js turns this photo into the hanging ID card -->
     <div class="photo-frame">
       <img class="photo" src="ryan.jpg" alt="Portrait of Ryan Jhay Silvestre" width="615" height="820">
     </div>
@@ -81,8 +82,10 @@
     <section class="about" id="about">
       <h2>I’m very qualified to help.</h2>
       <div class="about__body">
-        <div><p>I am a fourth-year Bachelor of Science in Computer Engineering student passionate about software development such as developing Mobile App/Web App. I enjoy creating mobile applications, IoT solutions, and practical technologies that solve real-world problems.</p>
-        <p>I am eager to continue learning and contribute to meaningful projects while expanding my technical skills.</p></div>
+        <div>
+          <p>I am a fourth-year Bachelor of Science in Computer Engineering student passionate about software development, such as mobile and web apps. I enjoy creating mobile applications, IoT solutions, and practical technologies that solve real-world problems.</p>
+          <p>I am eager to continue learning and contribute to meaningful projects while expanding my technical skills.</p>
+        </div>
         <dl class="facts">
           <div><dt>Studying</dt><dd>BS Computer Engineering, 4th year, Rizal Technological University</dd></div>
           <div><dt>Focus</dt><dd>Flutter apps, websites, IoT, cloud backends</dd></div>
@@ -142,7 +145,6 @@
           <ul class="tags"><li>Mobile app</li><li>IoT</li></ul>
         </article>
       </div>
-      <!-- TODO: add a GitHub link per project, e.g. <a href="https://github.com/you/repo">View on GitHub</a> -->
     </section>
 
     <section class="process" id="process">
@@ -155,6 +157,7 @@
     </section>
 
     <section class="contact" id="contact">
+      <!-- extras.js replaces this photo with the orbit design -->
       <div class="photo-frame photo-frame--small">
         <img class="photo" src="ryan.jpg" alt="Portrait of Ryan Jhay Silvestre" width="615" height="820" loading="lazy">
       </div>
@@ -162,18 +165,19 @@
         <h2>Let’s work together!</h2>
         <p class="subtitle">Contact me and let’s schedule a chat.</p>
         <ul class="contact__links">
-          <li><span>Email</span><a href="mailto:silvestreryanjhay@gmail.com?subject=Project%20inquiry%20from%20your%20portfolio&body=Hi%20Ryan%2C%0A%0AI%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20name%3A%0AWhat%20I%20need%20help%20with%3A%0A%0AThanks%21" data-compose>silvestreryanjhay@gmail.com</a></li>
+          <li><span>Email</span><a href="mailto:silvestreryanjhay@gmail.com" data-compose>silvestreryanjhay@gmail.com</a></li>
           <li><span>Instagram</span><a href="https://instagram.com/silvestreryy" target="_blank" rel="noopener">silvestreryy</a></li>
           <li><span>Facebook</span><a href="https://www.facebook.com/ryanjhay.xx" target="_blank" rel="noopener">Ryan Jhay Silvestre</a></li>
           <li><span>GitHub</span><a href="https://github.com/silvestreryanjhay-tech" target="_blank" rel="noopener">silvestreryanjhay-tech</a></li>
         </ul>
-        <a class="btn btn--solid" id="send-email" href="mailto:silvestreryanjhay@gmail.com?subject=Project%20inquiry%20from%20your%20portfolio&body=Hi%20Ryan%2C%0A%0AI%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20name%3A%0AWhat%20I%20need%20help%20with%3A%0A%0AThanks%21" data-compose>Send an email</a>
-        <p class="mail-alt">Not using Gmail? <a href="mailto:silvestreryanjhay@gmail.com?subject=Project%20inquiry%20from%20your%20portfolio&body=Hi%20Ryan%2C%0A%0AI%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20name%3A%0AWhat%20I%20need%20help%20with%3A%0A%0AThanks%21">Open your default mail app</a></p>
+        <a class="btn btn--solid" id="send-email" href="mailto:silvestreryanjhay@gmail.com?subject=Project%20inquiry%20from%20your%20portfolio" data-compose>Send an email</a>
+        <p class="mail-alt">Not using Gmail? <a href="mailto:silvestreryanjhay@gmail.com?subject=Project%20inquiry%20from%20your%20portfolio">Open your default mail app</a></p>
       </div>
     </section>
   </main>
 
   <footer class="footer"><p>© <span id="year">2026</span> Ryan Jhay Silvestre</p></footer>
+
   <script src="script.js"></script>
   <script src="landing.js"></script>
   <script src="pages.js"></script>
