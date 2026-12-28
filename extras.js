@@ -73,3 +73,34 @@
   }
   requestAnimationFrame(draw);
 })();
+/* Galaxy colors: nebula clouds and shooting stars */
+(function () {
+  const landing = document.getElementById("landing");
+  if (!landing || landing.hidden) return;
+
+  const css = document.createElement("style");
+  css.textContent = `
+  .landing{background:
+    radial-gradient(ellipse 60% 45% at 20% 25%,rgba(168,60,255,.55),transparent 70%),
+    radial-gradient(ellipse 55% 50% at 82% 70%,rgba(255,60,172,.42),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 75% 18%,rgba(0,200,255,.35),transparent 70%),
+    radial-gradient(ellipse 70% 55% at 30% 85%,rgba(60,80,255,.45),transparent 70%),
+    radial-gradient(ellipse at center,#1b0b45,#05020f 75%)}
+  .landing::before{background:#9d4edd;opacity:.4}
+  .landing::after{background:#ff4d9d;opacity:.3}
+  .intro h1{filter:drop-shadow(0 0 22px rgba(190,120,255,.65))}
+  .intro__role b{color:#ff9ee5}
+  .intro button{background-image:linear-gradient(90deg,#7b2ff7,#f107a3,#00c6ff,#7b2ff7);box-shadow:0 10px 45px rgba(200,60,255,.65)}
+  .shoot{position:absolute;z-index:1;width:140px;height:2px;border-radius:2px;pointer-events:none;opacity:0;
+    background:linear-gradient(90deg,transparent,#c9a6ff,#fff);animation:shoot 5s ease-in infinite}
+  @keyframes shoot{0%{opacity:0;transform:rotate(35deg) translateX(0)}4%{opacity:1}18%,100%{opacity:0;transform:rotate(35deg) translateX(60vmax)}}
+  @media(prefers-reduced-motion:reduce){.shoot{display:none}}`;
+  document.head.appendChild(css);
+
+  [[8, 10, 0], [55, 4, 1.7], [30, 45, 3.2], [70, 30, 4.1]].forEach(([left, top, delay]) => {
+    const s = document.createElement("span");
+    s.className = "shoot";
+    s.style.cssText = `left:${left}%;top:${top}%;animation-delay:${delay}s`;
+    landing.appendChild(s);
+  });
+})();
