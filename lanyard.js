@@ -171,3 +171,56 @@
   new MutationObserver(drop).observe(landing, { attributes: true, attributeFilter: ["hidden"] });
   draw();
 })();
+/* RTU-style lanyard: V straps, printed text, logo clip */
+(function () {
+  const svg = document.querySelector(".lanyard svg");
+  if (!svg) return;
+  const source = svg.querySelector(".strap");
+  const grab = svg.querySelector(".grab");
+  const ring = svg.querySelector("circle");
+  svg.querySelectorAll(".strap:not(.grab)").forEach((s) => (s.style.display = "none"));
+
+  const make = (tag, attrs, parent = svg) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el);
+    return el;
+  };
+
+  const straps = [0, 1].map((i) => {
+    const path = make("path", { id: "rtu" + i, fill: "none", stroke: "#0b0b0d", "stroke-width": 26 });
+    const text = make("text", { fill: "#fff", "font-size": 10, "font-weight": 700, "letter-spacing": 1,
+      "font-family": "Sora, Arial, sans-serif", "dominant-baseline": "central", "pointer-events": "none" });
+    make("textPath", { href: "#rtu" + i, startOffset: i ? 34 : 6 }, text).textContent =
+      "RTU  •  RIZAL TECHNOLOGICAL UNIVERSITY  •  RTU";
+    return path;
+  });
+
+  const clip = make("g", { "pointer-events": "none" });
+  make("rect", { x: -17, y: -62, width: 34, height: 16, rx: 3, fill: "#222" }, clip);
+  make("rect", { x: -17, y: -48, width: 34, height: 4, fill: "#ffc533" }, clip);
+  make("rect", { x: -13, y: -44, width: 26, height: 30, rx: 2, fill: "#0b0b0d" }, clip);
+  make("circle", { cx: 0, cy: -29, r: 11, fill: "#fff" }, clip);
+  make("image", { href: "rtu-logo.png", x: -10, y: -39, width: 20, height: 20 }, clip);
+  make("rect", { x: -5, y: -15, width: 10, height: 12, rx: 3, fill: "#c9ced6", stroke: "#6b7280" }, clip);
+
+  svg.appendChild(ring);                       // keep the metal ring on top
+  ring.setAttribute("r", 9);
+  ring.setAttribute("fill", "none");
+  ring.setAttribute("stroke", "#c9ced6");
+  svg.appendChild(grab);                       // both straps can be pulled
+
+  function update() {
+    const x = +ring.getAttribute("cx"), y = +ring.getAttribute("cy");
+    const n = source.getAttribute("d").match(/-?[\d.]+(e-?\d+)?/g).map(Number);
+    const cx = n[2], cy = n[3] - 25;           // bend point of the lace
+    const left = `M 92 0 Q ${cx - 30} ${cy} ${x - 7} ${y - 56}`;
+    const right = `M 228 0 Q ${cx + 30} ${cy} ${x + 7} ${y - 56}`;
+    straps[0].setAttribute("d", left);
+    straps[1].setAttribute("d", right);
+    grab.setAttribute("d", left + " " + right);
+    clip.setAttribute("transform", `translate(${x} ${y})`);
+  }
+  new MutationObserver(update).observe(ring, { attributes: true, attributeFilter: ["cx", "cy"] });
+  update();
+})();
