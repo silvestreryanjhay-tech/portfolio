@@ -22,20 +22,23 @@
   .intro p{font-size:clamp(1.1rem,2.2vw,1.6rem);color:#b9c8e8}
   .landing .intro h1{font-size:clamp(2.8rem,min(9vw,16vh),8rem);line-height:1}
   .intro button{padding:1.15rem 3rem;border-radius:99px;border:0;background:#fff;color:#01030a;font:700 1.15rem "Sora",sans-serif;cursor:pointer}
-  .skip{position:absolute;z-index:6;right:1rem;top:1rem;display:none;padding:.5rem 1.2rem;border-radius:99px;border:1px solid #fff;background:#000a;color:#fff;cursor:pointer}
   .landing.go .intro{opacity:0;pointer-events:none}
-  .landing.go .skip{display:block}
   .landing.gone{opacity:0;pointer-events:none}
 
-  .comic{z-index:4;display:none;overflow:auto;padding:4rem 1rem 1.5rem;background:rgba(1,3,10,.65);text-align:left}
-  .comic.open{display:flex}
-  .page{margin:auto;width:min(960px,100%);display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px;background:#f7f4ec;color:#111;box-shadow:0 30px 80px #000}
+  .comic{z-index:4;display:none;overflow:auto;padding:2rem 1rem;text-align:left;
+    background:
+      radial-gradient(circle at 50% 50%,transparent 30%,rgba(3,10,35,.85) 100%),
+      radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 2px) 0 0/14px 14px,
+      repeating-conic-gradient(from 0deg at 50% 50%,#1747a6 0deg 7deg,#0f3282 7deg 14deg)}
+  .comic.open{display:flex;animation:wipe .7s cubic-bezier(.7,0,.2,1) both}
+  .page{margin:auto;width:min(960px,100%);display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px;background:#f7f4ec;color:#111;border:5px solid #111;box-shadow:14px 14px 0 #050f2b}
   .panel{position:relative;grid-column:span 5;min-height:240px;overflow:hidden;border:4px solid #111;background:#fff;opacity:0}
   .panel:nth-child(1),.panel:nth-child(4){grid-column:span 7}
   .open .panel{animation:slam .5s cubic-bezier(.2,1.3,.4,1) forwards}
-  .open .panel:nth-child(2){animation-delay:.8s}
-  .open .panel:nth-child(3){animation-delay:1.6s}
-  .open .panel:nth-child(4){animation-delay:2.4s}
+  .open .panel:nth-child(1){animation-delay:.5s}
+  .open .panel:nth-child(2){animation-delay:1.2s}
+  .open .panel:nth-child(3){animation-delay:1.9s}
+  .open .panel:nth-child(4){animation-delay:2.6s}
   .dots{background:radial-gradient(#2468e0 1.5px,transparent 2px) 0 0/10px 10px,#cfe0ff}
   .panel img{position:absolute;right:0;bottom:0;height:100%;width:48%;object-fit:cover;object-position:top;border-left:4px solid #111;filter:grayscale(1) contrast(1.35)}
   .caption{position:absolute;left:0;top:0;z-index:1;padding:.3rem .8rem;background:#ffd84d;border:solid #111;border-width:0 4px 4px 0;font:700 .9rem "Comic Neue",cursive}
@@ -44,6 +47,7 @@
   .big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding:2.5rem 1.4rem 1rem;font:400 clamp(1.8rem,3.4vw,2.6rem)/1.15 "Bangers",cursive;letter-spacing:.03em}
   .big button{padding:.7rem 1.6rem;background:#2468e0;color:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;font:400 1.4rem "Bangers",cursive;letter-spacing:.05em;cursor:pointer}
   .big button:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #111}
+  @keyframes wipe{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
   @keyframes slam{from{opacity:0;transform:scale(1.25) rotate(2deg)}to{opacity:1;transform:none}}
   @media(max-width:700px){.page .panel{grid-column:1/-1}}`;
   document.head.appendChild(css);
@@ -64,8 +68,7 @@
         <div class="panel dots"><span class="caption">What I build</span><img src="smart-pool.jpg" alt="Smart Pool Monitoring app"><p class="bubble">Mobile apps, websites and IoT systems.</p></div>
         <div class="panel"><span class="caption">Your turn</span><div class="big">Got an idea? Let's build it.<button type="button" class="enter-site">Open my portfolio</button></div></div>
       </div>
-    </div>
-    <button type="button" class="skip">Skip</button>`;
+    </div>`;
 
   let map;
   const lib = document.createElement("script");
@@ -166,14 +169,10 @@
     raf = requestAnimationFrame(draw);
   }
 
-  const timers = [];
   let done = false;
-  const wait = (ms, fn) => timers.push(setTimeout(fn, ms));
-
   function leave() {
     if (done) return;
     done = true;
-    timers.forEach(clearTimeout);
     window.scrollTo(0, 0);
     document.body.classList.add("site-in");
     landing.classList.add("gone");
@@ -191,14 +190,13 @@
     const diff = PASIG[1] * Math.PI / 180 - lonFrom;
     turn = Math.atan2(Math.sin(diff), Math.cos(diff));
     landing.classList.add("go");
-    wait(2000, () => {
+    setTimeout(() => {
       if (!map) return;
       map.invalidateSize();
       landing.querySelector("#pasig").style.opacity = 1;
-    });
-    wait(2800, () => { if (map) map.flyTo(PASIG, 14, { duration: 3 }); });
-    wait(6000, () => landing.querySelector(".comic").classList.add("open"));
+    }, 2000);
+    setTimeout(() => { if (map) map.flyTo(PASIG, 14, { duration: 3 }); }, 2800);
+    setTimeout(() => landing.querySelector(".comic").classList.add("open"), 6000);
   });
   landing.querySelector(".enter-site").addEventListener("click", leave);
-  landing.querySelector(".skip").addEventListener("click", leave);
 })();
