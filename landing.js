@@ -1,72 +1,82 @@
-/* Earth landing that flies to Pasig City. Load after script.js */
+/* Earth to Pasig City, then a comic-style introduction. Load after script.js */
 (function () {
   const landing = document.getElementById("landing");
   if (!landing || landing.hidden) return;
   const PASIG = [14.5764, 121.0851];
 
+  const addCss = (href) => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    document.head.appendChild(l);
+  };
+  addCss("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css");
+  addCss("https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap");
+
   const css = document.createElement("style");
   css.textContent = `
   .landing{background:#01030a;place-items:start center;padding-top:9vh;transition:opacity .8s}
-  .landing::before,.landing::after{display:none}
-  .landing canvas.earth{position:absolute;inset:0;width:100%;height:100%}
-  #pasig{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .8s;background:#01030a}
-  #pasig::after{content:"";position:absolute;inset:0;z-index:500;pointer-events:none;box-shadow:inset 0 0 180px 60px rgba(1,3,10,.85)}
-  .intro{position:relative;z-index:2;display:grid;justify-items:center;gap:1.4rem;transition:opacity .5s;text-shadow:0 2px 20px #000}
-  .intro__welcome{font-size:clamp(1.2rem,2.4vw,1.8rem);color:#b9c8e8}
-  .landing .intro h1{font-size:clamp(2.8rem,min(9vw,16vh),8rem);line-height:1;font-weight:800}
-  .intro__role{font-size:clamp(1.1rem,2vw,1.6rem);color:#b9c8e8}
+  .landing canvas.earth,#pasig,.comic{position:absolute;inset:0;width:100%;height:100%}
+  #pasig{z-index:1;opacity:0;pointer-events:none;transition:opacity .8s}
+  .intro{position:relative;z-index:2;display:grid;justify-items:center;gap:1.4rem;text-shadow:0 2px 20px #000;transition:opacity .5s}
+  .intro p{font-size:clamp(1.1rem,2.2vw,1.6rem);color:#b9c8e8}
+  .landing .intro h1{font-size:clamp(2.8rem,min(9vw,16vh),8rem);line-height:1}
   .intro button{padding:1.15rem 3rem;border-radius:99px;border:0;background:#fff;color:#01030a;font:700 1.15rem "Sora",sans-serif;cursor:pointer}
-  .intro button:hover{background:#cfe0ff}
-  .skip{position:absolute;z-index:3;right:1rem;top:1rem;display:none;padding:.5rem 1.2rem;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font:600 .85rem "Sora",sans-serif;cursor:pointer}
-  .trail{position:absolute;z-index:3;left:1rem;top:1rem;display:none;gap:1.2rem;font:600 .9rem "Sora",sans-serif;text-shadow:0 1px 8px #000}
-  .trail i{font-style:normal;opacity:.4;padding-bottom:.3rem;border-bottom:2px solid transparent;transition:.4s}
-  .trail i.on{opacity:1;border-color:#5b94f5}
-  .place{position:absolute;z-index:3;left:50%;bottom:8%;transform:translate(-50%,20px);width:max-content;max-width:90%;padding:1.2rem 2rem;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(1,3,10,.75);backdrop-filter:blur(10px);opacity:0;transition:.6s}
-  .place.show{opacity:1;transform:translate(-50%,0)}
-  .place b{display:block;font:800 clamp(1.5rem,4vw,2.4rem) "Sora",sans-serif}
-  .place span{font-size:.95rem;color:#b9c8e8}
-  .pin{position:absolute;z-index:2;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#2468e0;border:3px solid #fff;opacity:0;transition:opacity .5s}
-  .pin::before,.pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:pulse 2s ease-out infinite}
-  .pin::after{animation-delay:1s}
-  .place.show~.pin{opacity:1}
-  @keyframes pulse{from{transform:scale(.5);opacity:1}to{transform:scale(4);opacity:0}}
+  .skip{position:absolute;z-index:6;right:1rem;top:1rem;display:none;padding:.5rem 1.2rem;border-radius:99px;border:1px solid #fff;background:#000a;color:#fff;cursor:pointer}
   .landing.go .intro{opacity:0;pointer-events:none}
   .landing.go .skip{display:block}
-  .landing.go .trail{display:flex}
-  .landing.gone{opacity:0;pointer-events:none}`;
+  .landing.gone{opacity:0;pointer-events:none}
+
+  .comic{z-index:4;display:none;overflow:auto;padding:4rem 1rem 1.5rem;background:rgba(1,3,10,.65);text-align:left}
+  .comic.open{display:flex}
+  .page{margin:auto;width:min(960px,100%);display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px;background:#f7f4ec;color:#111;box-shadow:0 30px 80px #000}
+  .panel{position:relative;grid-column:span 5;min-height:240px;overflow:hidden;border:4px solid #111;background:#fff;opacity:0}
+  .panel:nth-child(1),.panel:nth-child(4){grid-column:span 7}
+  .open .panel{animation:slam .5s cubic-bezier(.2,1.3,.4,1) forwards}
+  .open .panel:nth-child(2){animation-delay:.8s}
+  .open .panel:nth-child(3){animation-delay:1.6s}
+  .open .panel:nth-child(4){animation-delay:2.4s}
+  .dots{background:radial-gradient(#2468e0 1.5px,transparent 2px) 0 0/10px 10px,#cfe0ff}
+  .panel img{position:absolute;right:0;bottom:0;height:100%;width:48%;object-fit:cover;object-position:top;border-left:4px solid #111;filter:grayscale(1) contrast(1.35)}
+  .caption{position:absolute;left:0;top:0;z-index:1;padding:.3rem .8rem;background:#ffd84d;border:solid #111;border-width:0 4px 4px 0;font:700 .9rem "Comic Neue",cursive}
+  .bubble{position:absolute;left:5%;bottom:18%;max-width:46%;padding:.9rem 1.1rem;background:#fff;border:3px solid #111;border-radius:24px;font:700 1.15rem/1.35 "Comic Neue",cursive}
+  .bubble::after{content:"";position:absolute;right:18px;bottom:-15px;border:12px solid transparent;border-top-color:#111;border-bottom:0;border-right:0}
+  .big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding:2.5rem 1.4rem 1rem;font:400 clamp(1.8rem,3.4vw,2.6rem)/1.15 "Bangers",cursive;letter-spacing:.03em}
+  .big button{padding:.7rem 1.6rem;background:#2468e0;color:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;font:400 1.4rem "Bangers",cursive;letter-spacing:.05em;cursor:pointer}
+  .big button:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #111}
+  @keyframes slam{from{opacity:0;transform:scale(1.25) rotate(2deg)}to{opacity:1;transform:none}}
+  @media(max-width:700px){.page .panel{grid-column:1/-1}}`;
   document.head.appendChild(css);
 
   landing.innerHTML = `
     <canvas class="earth" aria-hidden="true"></canvas>
     <div id="pasig"></div>
     <div class="intro">
-      <p class="intro__welcome">Welcome to my portfolio</p>
+      <p>Welcome to my portfolio</p>
       <h1>Ryan Jhay Silvestre</h1>
-      <p class="intro__role">Software developer and Computer Engineering student</p>
+      <p>Software developer and Computer Engineering student</p>
       <button type="button">View my work</button>
     </div>
-    <p class="place"><b>Pasig City</b><span>Metro Manila, Philippines · 14.58° N, 121.09° E</span></p>
-    <div class="pin" aria-hidden="true"></div>
-    <div class="trail"><i class="on">Earth</i><i>Philippines</i><i>Pasig City</i></div>
+    <div class="comic">
+      <div class="page">
+        <div class="panel dots"><span class="caption">Pasig City, Philippines</span><img src="ryan.jpg" alt="Ryan Jhay Silvestre"><p class="bubble">Hi! I'm Ryan Jhay.</p></div>
+        <div class="panel"><span class="caption">By day</span><div class="big">Fourth-year Computer Engineering student at RTU</div></div>
+        <div class="panel dots"><span class="caption">What I build</span><img src="smart-pool.jpg" alt="Smart Pool Monitoring app"><p class="bubble">Mobile apps, websites and IoT systems.</p></div>
+        <div class="panel"><span class="caption">Your turn</span><div class="big">Got an idea? Let's build it.<button type="button" class="enter-site">Open my portfolio</button></div></div>
+      </div>
+    </div>
     <button type="button" class="skip">Skip</button>`;
 
-  /* real satellite map (Leaflet + Esri imagery) */
-  const mapBox = landing.querySelector("#pasig");
   let map;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
-  document.head.appendChild(link);
   const lib = document.createElement("script");
   lib.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
   lib.onload = () => {
-    map = L.map(mapBox, { zoomControl: false }).setView(PASIG, 5);
+    map = L.map(landing.querySelector("#pasig"), { zoomControl: false }).setView(PASIG, 5);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { attribution: "Imagery © Esri, Maxar, Earthstar Geographics", maxZoom: 18 }).addTo(map);
   };
   document.head.appendChild(lib);
 
-  /* Earth */
   const cv = landing.querySelector("canvas.earth");
   const gl = cv.getContext("webgl");
   let raf, start = 0, lonFrom = 0, turn = 0;
@@ -99,7 +109,7 @@
           col = mix(texture2D(night, uv).rgb * 1.3, lit, smoothstep(-.15, .25, light));
           col += vec3(.25,.55,1.) * pow(1. - n.z, 2.5) * (max(light,0.) + .2);
         } else {
-          col += vec3(.25,.55,1.) * exp(-(d - 1.)*38.) * (max(dot(vec3(p/d,0.), sun),0.) + .25);
+          col += vec3(.25,.55,1.) * exp(-(d - 1.)*38.) * .6;
         }
         gl_FragColor = vec4(col, 1.);
       }`));
@@ -144,9 +154,7 @@
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
       let z = start ? Math.min((now - start) / 2000, 1) : 0;
       z = z * z * (3 - 2 * z);
-      const R = Math.max(W, H) * 0.75;
-      const idleY = H * 0.42 - R;
-      const endR = Math.min(W, H) * 0.9;
+      const R = Math.max(W, H) * 0.75, idleY = H * 0.42 - R, endR = Math.min(W, H) * 0.9;
       gl.uniform2f(uRes, W, H);
       gl.uniform2f(uC, W / 2, idleY + (H / 2 - idleY) * z);
       gl.uniform1f(uR, R + (endR - R) * z);
@@ -158,12 +166,9 @@
     raf = requestAnimationFrame(draw);
   }
 
-  /* sequence */
   const timers = [];
   let done = false;
   const wait = (ms, fn) => timers.push(setTimeout(fn, ms));
-  const steps = landing.querySelectorAll(".trail i");
-  const light = (n) => steps.forEach((s, i) => s.classList.toggle("on", i === n));
 
   function leave() {
     if (done) return;
@@ -175,7 +180,7 @@
     setTimeout(() => {
       cancelAnimationFrame(raf);
       if (map) map.remove();
-      finish();                                              // from script.js
+      finish();                                   // from script.js
     }, 800);
   }
 
@@ -187,15 +192,13 @@
     turn = Math.atan2(Math.sin(diff), Math.cos(diff));
     landing.classList.add("go");
     wait(2000, () => {
-      if (!map) return leave();
+      if (!map) return;
       map.invalidateSize();
-      mapBox.style.opacity = 1;
-      light(1);
+      landing.querySelector("#pasig").style.opacity = 1;
     });
-    wait(2800, () => map.flyTo(PASIG, 14, { duration: 3.5 }));
-    wait(4500, () => light(2));
-    wait(5800, () => landing.querySelector(".place").classList.add("show"));
-    wait(8200, leave);
+    wait(2800, () => { if (map) map.flyTo(PASIG, 14, { duration: 3 }); });
+    wait(6000, () => landing.querySelector(".comic").classList.add("open"));
   });
+  landing.querySelector(".enter-site").addEventListener("click", leave);
   landing.querySelector(".skip").addEventListener("click", leave);
 })();
