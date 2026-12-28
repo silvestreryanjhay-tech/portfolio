@@ -23,6 +23,8 @@
   .idcard img{width:100%;height:270px;object-fit:cover;object-position:top;border-radius:12px;pointer-events:none}
   .idcard b{font:800 1.15rem "Sora",sans-serif}
   .idcard small{color:#b3c1e6;font-size:.85rem;line-height:1.5}
+  .idcard img.idcard__logo{position:absolute;top:252px;right:22px;width:62px;height:62px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+  .idcard img.idcard__seal{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
   @media(max-width:760px){.lanyard{order:-1;margin-top:-4rem}}`;
   document.head.appendChild(css);
 
@@ -36,8 +38,8 @@
     </svg>
     <button type="button" class="idcard" aria-label="ID card of Ryan Jhay Silvestre. Press to flip, drag to swing." aria-pressed="false">
       <span class="idcard__in">
-        <span class="idcard__side"><img src="ryan.jpg" alt="" draggable="false"><b>Ryan Jhay Silvestre</b><small>Software developer · CpE student</small></span>
-        <span class="idcard__side idcard__back"><b>RJS</b><small>Flutter apps<br>Websites<br>IoT systems</small><small>Rizal Technological University</small><small>silvestreryanjhay@gmail.com</small></span>
+        <span class="idcard__side"><img src="ryan.jpg" alt="" draggable="false"><img class="idcard__logo" src="rtu-logo.png" alt="" draggable="false"><b>Ryan Jhay Silvestre</b><small>Software developer · CpE student</small></span>
+        <span class="idcard__side idcard__back"><img class="idcard__seal" src="rtu-logo.png" alt="" draggable="false"><small>Flutter apps<br>Websites<br>IoT systems</small><small>Rizal Technological University</small><small>silvestreryanjhay@gmail.com</small></span>
       </span>
     </button>`;
   old.replaceWith(box);
