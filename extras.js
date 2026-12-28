@@ -25,3 +25,44 @@
     </div>`;
   photo.replaceWith(orbit);
 })();
+/* Services: clean editorial list instead of emoji cards */
+(function () {
+  const section = document.getElementById("services");
+  if (!section) return;
+
+  const css = document.createElement("style");
+  css.textContent = `
+  .svc{border-top:1px solid var(--line)}
+  .svc__row{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:2rem;align-items:baseline;padding:2rem 0;border-bottom:1px solid var(--line);background:linear-gradient(var(--sap-300),var(--sap-300)) 0 100%/0 2px no-repeat;transition:background-size .4s}
+  .svc__row:hover{background-size:100% 2px}
+  .svc__row h3{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:700}
+  .svc__row p{color:#d5e0fb}
+  .svc__row span{color:var(--sap-300);font-size:.95rem;text-align:right}
+  .svc__also{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .svc__also h3{margin-bottom:.3rem}
+  .svc__also p{color:var(--muted)}
+  @media(max-width:760px){
+    .svc__row,.svc__also{grid-template-columns:1fr;gap:.6rem}
+    .svc__also{gap:1.5rem}
+    .svc__row span{text-align:left}
+  }`;
+  document.head.appendChild(css);
+
+  const main = [
+    ["Mobile apps", "Cross-platform apps for Android and iOS, from idea to working build.", "Flutter"],
+    ["Websites", "Responsive websites that work well on phones and desktops.", "HTML, CSS, JavaScript, Flask"],
+    ["IoT systems", "Sensor-based projects connected to a mobile app.", "Arduino, ESP32, Raspberry Pi"],
+    ["Backend and deployment", "Data storage, user login and hosting for your app or website.", "Firebase, Supabase, Vercel, Render"]
+  ];
+
+  section.innerHTML = `
+    <div class="section-head"><h2>Services</h2><p class="lead">What I can build for you.</p></div>
+    <div class="svc">
+      ${main.map(([title, text, tools]) =>
+        `<article class="svc__row"><h3>${title}</h3><p>${text}</p><span>${tools}</span></article>`).join("")}
+    </div>
+    <div class="svc__also">
+      <div><h3>Technical support</h3><p>Software, setup and everyday tech problems, online or in person.</p></div>
+      <div><h3>Data entry and documentation</h3><p>Excel spreadsheets, accurate data entry and technical write-ups.</p></div>
+    </div>`;
+})();
