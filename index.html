@@ -8,7 +8,7 @@
   <meta name="description" content="Portfolio of Ryan Jhay Silvestre: Flutter mobile apps, websites with HTML, CSS, JavaScript and Flask, IoT projects, and Firebase and Supabase backends.">
 
   <!-- Link preview card (Facebook, Messenger, LinkedIn, WhatsApp, etc.) -->
-  <!-- IMPORTANT: replace YOUR-SITE.vercel.app below with your real Vercel address (2 places) -->
+  <!-- IMPORTANT: replace YOUR-SITE.vercel.app below with your real Vercel address -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ryan Jhay Silvestre">
   <meta property="og:title" content="Ryan Jhay Silvestre | Software Developer">
@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
@@ -64,11 +65,9 @@
         <a class="btn" href="#projects">See my projects</a>
       </div>
     </div>
+    <!-- lanyard.js turns this photo into the hanging ID card -->
     <div class="photo-frame">
       <img class="photo" src="ryan.jpg" alt="Portrait of Ryan Jhay Silvestre" width="615" height="820">
-      <span class="float float--a" aria-hidden="true">📱 Flutter developer</span>
-      <span class="float float--b" aria-hidden="true">🛠 IoT builder</span>
-      <span class="float float--c" aria-hidden="true">🎓 CpE student</span>
     </div>
   </header>
 
@@ -160,7 +159,7 @@
 
     <section class="contact" id="contact">
       <div class="photo-frame photo-frame--small">
-        <img class="photo" src="ryan.jpg" alt="Ryan Jhay Silvestre smiling at the camera" width="615" height="820" loading="lazy">
+        <img class="photo" src="ryan.jpg" alt="Portrait of Ryan Jhay Silvestre" width="615" height="820" loading="lazy">
       </div>
       <div class="contact__text">
         <h2>Let’s work together!</h2>
@@ -179,5 +178,7 @@
 
   <footer class="footer"><p>© <span id="year">2026</span> Ryan Jhay Silvestre</p></footer>
   <script src="script.js"></script>
+  <script src="pages.js"></script>
+  <script src="lanyard.js"></script>
 </body>
 </html>
