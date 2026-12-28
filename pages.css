@@ -1,0 +1,17 @@
+/* One "page" per nav button. Load after style.css */
+.view:not(.is-active) { display: none !important; }
+body.routed .view.is-active { animation: pageIn .55s cubic-bezier(.2,.8,.2,1) both; }
+section.view { min-height: calc(100vh - 9rem); align-content: center; }
+@keyframes pageIn {
+  from { opacity: 0; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: translateX(-24px); }
+  to   { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; }
+}
+
+/* Bigger nav, highlighted current page */
+.nav__links { gap: .5rem; }
+.nav__links a { font-size: 1rem; padding: .45rem .9rem; border-radius: 10px; transition: background .2s, color .2s; }
+.nav__links a:hover { background: var(--surface); }
+.nav__links a[aria-current="page"] { color: #fff; background: rgba(36,104,224,.35); box-shadow: inset 0 -2px 0 var(--sap-300); }
+.nav__links .nav__cta[aria-current="page"] { background: #fff; color: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) { body.routed .view.is-active { animation: none; } }
